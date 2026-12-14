@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soumyelect</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Site web en français du centre Soumyelect à Djegan Daho, Bénin : formations techniques (électricité, BTP, froid et climatisation, plomberie), boutique de produits solaires avec commande par WhatsApp, galerie, formulaire d'inscription et contact. Page d'accueil d'un centre de formation et d'une boutique d'énergie solaire.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap">
+<style>
+/* Concept: vitrine d'un centre technique, vert profond et citron vert, bandes pleine largeur */
+:root{
+  --bg:#FFFFFF; --fg:#1F3A28; --soft:#F4FBEA; --card:#F4FBEA; --border:#A7C98A;
+  --deep:#14532D; --deep-2:#1C6B3B; --on-deep:#FFFFFF; --on-deep-soft:#E7F6D2;
+  --lime:#A3E635; --kicker:#15803D; --title:#14532D; --chip:#ECFCCB; --chip-fg:#14532D;
+  --btn-bg:#14532D; --btn-fg:#FFFFFF; --footer:#0F3F22; --footer-fg:#D9F99D;
+  --font:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1B12; --fg:#E4F2DA; --soft:#13241A; --card:#172B1E; --border:#2F5A3A;
+  --deep:#0B2E19; --deep-2:#14442A; --kicker:#A3E635; --title:#D9F99D; --chip:#23421B; --chip-fg:#D9F99D;
+  --btn-bg:#A3E635; --btn-fg:#0B2E19; --footer:#07180D; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0E1B12; --fg:#E4F2DA; --soft:#13241A; --card:#172B1E; --border:#2F5A3A;
+  --deep:#0B2E19; --deep-2:#14442A; --kicker:#A3E635; --title:#D9F99D; --chip:#23421B; --chip-fg:#D9F99D;
+  --btn-bg:#A3E635; --btn-fg:#0B2E19; --footer:#07180D; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:72px}
+.deep{background:var(--deep);color:var(--on-deep)}
+.soft{background:var(--soft)}
+.kicker{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--kicker);margin:0 0 12px}
+.deep .kicker{color:var(--lime)}
+h1,h2,h3{margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,40px);line-height:1.15;color:var(--title)}
+.deep h2{color:var(--on-deep)}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;font-weight:700;font-size:15px;text-align:center}
+.btn-lime{background:var(--lime);color:#14532D;font-weight:800}
+.btn-line{border:2px solid var(--lime);color:var(--on-deep)}
+.btn-main{background:var(--btn-bg);color:var(--btn-fg);font-weight:800}
+.btn-ghost{border:2px solid var(--title);color:var(--title);padding:8px 16px;min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:20px}
+.row>*{flex:1 1 240px;min-width:0}
+header{background:var(--deep);color:var(--on-deep);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.logo{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800;letter-spacing:-.5px;line-height:1}
+.logo b{color:var(--lime);font-weight:800}
+nav{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:14px;font-weight:600}
+nav a{padding:10px 8px;min-height:44px;display:flex;align-items:center}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:40px}
+.hero-text{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.tag{align-self:flex-start;background:var(--lime);color:#14532D;font-size:12px;font-weight:800;letter-spacing:1.5px;padding:8px 14px;border-radius:999px}
+.hero h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-1px}
+.hero h1 span{color:var(--lime)}
+.hero p.lead{font-size:18px;color:var(--on-deep-soft);max-width:560px}
+.bolt-card{flex:1 1 280px;min-width:0;display:flex;justify-content:center}
+.bolt-card div{width:100%;max-width:380px;aspect-ratio:1/1;border-radius:28px;background:var(--deep-2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.bolt-card small{position:absolute;left:18px;right:18px;bottom:16px;font-size:13px;font-weight:700;letter-spacing:1px;color:#D9F99D}
+.perks{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding-block:26px;font-size:14px;font-weight:700;color:var(--title)}
+.card{background:var(--card);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.card h3{font-size:20px;color:var(--title)}
+.card p{flex-grow:1;font-size:15px}
+.num{width:48px;height:48px;border-radius:12px;background:var(--deep);color:var(--lime);font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.deep .card{background:var(--bg)}
+.chip{align-self:flex-start;background:var(--chip);color:var(--chip-fg);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.mini{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--kicker)}
+.slot{aspect-ratio:4/3;max-width:100%;border:2px dashed var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:14px;font-weight:700;color:var(--title);background:var(--card)}
+form{background:var(--card);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:18px}
+label{font-size:14px;font-weight:700;color:var(--title);display:block;margin-bottom:6px}
+input,select{width:100%;min-height:48px;padding:0 14px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:16px;color:var(--fg);background:var(--bg)}
+.phones{display:flex;flex-direction:column;gap:6px;font-size:20px;font-weight:800}
+.phones a{min-height:44px;display:flex;align-items:center}
+.map{min-height:260px;background:var(--deep-2);border-radius:18px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+footer{background:var(--footer);color:var(--footer-fg);font-size:13px;padding-block:22px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:999px;background:var(--lime);color:#14532D;font-weight:800;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:20}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<header>
+<div class="wrap">
+<a href="#accueil" class="logo" aria-label="Soumyelect, accueil">
+<svg width="26" height="36" viewBox="0 0 40 56" aria-hidden="true"><path d="M24 2 L4 32 H18 L12 54 L36 22 H21 Z" fill="#A3E635" stroke="#A3E635" stroke-width="2.5" stroke-linejoin="round"/></svg>
+<span>SOUMY<b>ELECT</b></span>
+</a>
+<nav aria-label="Navigation principale">
+<a href="#formations">Formations</a><a href="#boutique">Boutique solaire</a><a href="#apropos">À propos</a><a href="#galerie">Galerie</a><a href="#inscription">Inscription</a><a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section id="accueil" class="deep hero band" style="padding-block:72px 88px">
+<div class="wrap">
+<div class="hero-text">
+<div class="tag">CENTRE DE FORMATION TECHNIQUE &amp; PROFESSIONNEL</div>
+<h1>Formez-vous pour un <span>avenir meilleur</span> !</h1>
+<p class="lead">Formations techniques, vente de matériel électrique et solaire de marque, et services en électricité domestique et industrielle, à Djegan Daho (Bénin).</p>
+<div class="row" style="gap:14px">
+<a class="btn btn-lime" style="flex:0 0 auto" href="#inscription">S'inscrire à une formation</a>
+<a class="btn btn-line" style="flex:0 0 auto" href="#boutique">Voir la boutique solaire</a>
+</div>
+</div>
+<div class="bolt-card"><div>
+<svg width="62%" viewBox="0 0 40 56" aria-hidden="true"><path d="M24 2 L4 32 H18 L12 54 L36 22 H21 Z" fill="#A3E635" stroke="#D9F99D" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<small>ÉNERGIE PROPRE · AVENIR MEILLEUR</small>
+</div></div>
+</div>
+</section>
+
+<section class="soft"><div class="wrap perks">
+<span>✓ Formation pratique</span><span>✓ Formateurs qualifiés</span><span>✓ Équipements modernes</span><span>✓ Débouchés professionnels</span><span>✓ Service rapide</span>
+</div></section>
+
+<section id="formations" class="band"><div class="wrap">
+<p class="kicker">Nos formations</p>
+<h2 style="max-width:640px;margin-bottom:36px">Apprenez un métier technique, avec la pratique avant tout</h2>
+<div class="row">
+<div class="card"><div class="num">01</div><h3>Génie électrique</h3><p>Installations domestiques et industrielles, schémas, câblage et sécurité électrique.</p><a class="btn btn-ghost" style="align-self:flex-start" target="_blank" rel="noopener" href="https://wa.me/2290144105040?text=Bonjour%20Soumyelect%2C%20je%20voudrais%20les%20d%C3%A9tails%20de%20la%20formation%20%3A%20G%C3%A9nie%20%C3%A9lectrique.">Contactez-nous pour les détails</a></div>
+<div class="card"><div class="num">02</div><h3>Génie civil / BTP</h3><p>Les bases du bâtiment et des travaux publics, avec des exercices sur le terrain.</p><a class="btn btn-ghost" style="align-self:flex-start" target="_blank" rel="noopener" href="https://wa.me/2290144105040?text=Bonjour%20Soumyelect%2C%20je%20voudrais%20les%20d%C3%A9tails%20de%20la%20formation%20%3A%20G%C3%A9nie%20civil%20%2F%20BTP.">Contactez-nous pour les détails</a></div>
+<div class="card"><div class="num">03</div><h3>Froid &amp; climatisation</h3><p>Installation, entretien et dépannage des systèmes de froid et de climatisation.</p><a class="btn btn-ghost" style="align-self:flex-start" target="_blank" rel="noopener" href="https://wa.me/2290144105040?text=Bonjour%20Soumyelect%2C%20je%20voudrais%20les%20d%C3%A9tails%20de%20la%20formation%20%3A%20Froid%20%26%20climatisation.">Contactez-nous pour les détails</a></div>
+<div class="card"><div class="num">04</div><h3>Plomberie</h3><p>Installations sanitaires, tuyauterie et réparations, de la théorie à la pratique.</p><a class="btn btn-ghost" style="align-self:flex-start" target="_blank" rel="noopener" href="https://wa.me/2290144105040?text=Bonjour%20Soumyelect%2C%20je%20voudrais%20les%20d%C3%A9tails%20de%20la%20formation%20%3A%20Plomberie.">Contactez-nous pour les détails</a></div>
+</div>
+</div></section>
+
+<section id="boutique" class="deep band"><div class="wrap">
+<p class="kicker">Vente de produits solaires</p>
+<h2 style="max-width:680px;margin-bottom:12px">Des solutions énergétiques pour vos besoins</h2>
+<p style="max-width:620px;color:var(--on-deep-soft);margin-bottom:36px">Qualité garantie, produits durables, conseils personnalisés. Commandez directement sur WhatsApp.</p>
+<div class="row">
+<div class="card"><span class="mini">SOLAIRE</span><h3>Lampadaires solaires</h3><span class="chip">40W · 60W · 100W et plus</span><p>Éclairage de rues, de cours et de grands espaces, alimenté par le soleil.</p><a class="btn btn-main" target="_blank" rel="noopener" href="https://wa.me/2290144105040?text=Bonjour%20Soumyelect%2C%20je%20souhaite%20commander%20des%20lampadaires%20solaires.">Commander sur WhatsApp</a></div>
+<div class="card"><span class="mini">SOLAIRE</span><h3>Lampes solaires</h3><span class="chip">10W · 20W · 40W et plus</span><p>Projecteurs, lanternes et lampes avec panneau solaire pour la maison et l'extérieur.</p><a class="btn btn-main" target="_blank" rel="noopener" href="https://wa.me/2290144105040?text=Bonjour%20Soumyelect%2C%20je%20souhaite%20commander%20des%20lampes%20solaires.">Commander sur WhatsApp</a></div>
+<div class="card"><span class="mini">SOLAIRE</span><h3>Lampes de toutes formes</h3><span class="chip">Maison, cour, boutique, bureau</span><p>Suspensions, ampoules, plafonniers et lampes murales pour tous vos espaces.</p><a class="btn btn-main" target="_blank" rel="noopener" href="https://wa.me/2290144105040?text=Bonjour%20Soumyelect%2C%20je%20souhaite%20commander%20des%20lampes%20de%20diff%C3%A9rentes%20formes.">Commander sur WhatsApp</a></div>
+<div class="card"><span class="mini">SOLAIRE</span><h3>Panneaux, kits et batteries</h3><span class="chip">Panneaux · Kits · Batteries</span><p>Panneaux solaires, kits complets, batteries et accessoires pour votre énergie.</p><a class="btn btn-main" target="_blank" rel="noopener" href="https://wa.me/2290144105040?text=Bonjour%20Soumyelect%2C%20je%20souhaite%20commander%20des%20panneaux%20solaires%2C%20kits%2C%20batteries%20ou%20accessoires.">Commander sur WhatsApp</a></div>
+</div>
+</div></section>
+
+<section id="apropos" class="band"><div class="wrap">
+<div class="row" style="gap:48px;align-items:flex-start">
+<div style="flex-basis:380px">
+<p class="kicker">À propos</p>
+<h2 style="margin-bottom:16px">Soumyelect, formation et électricité au même endroit</h2>
+<p style="line-height:1.7">Soumyelect est un centre de formation technique et professionnel. Nous formons aux métiers de l'électricité, du BTP, du froid et de la climatisation, et de la plomberie. Nous vendons aussi du matériel électrique de marque et des produits solaires, et nous intervenons en électricité domestique et industrielle.</p>
+</div>
+<div style="flex-basis:380px;display:flex;flex-direction:column;gap:14px">
+<div class="card" style="padding:20px 22px;gap:4px"><h3 style="font-size:17px">Formation</h3><p>Formation pratique, formateurs qualifiés, équipements modernes.</p></div>
+<div class="card" style="padding:20px 22px;gap:4px"><h3 style="font-size:17px">Vente</h3><p>Matériel électrique de marque et produits solaires durables.</p></div>
+<div class="card" style="padding:20px 22px;gap:4px"><h3 style="font-size:17px">Services</h3><p>Prestation de service en électricité domestique et industrielle.</p></div>
+</div>
+</div>
+</div></section>
+
+<section id="galerie" class="soft band"><div class="wrap">
+<p class="kicker">Galerie</p>
+<h2 style="max-width:640px;margin-bottom:32px">Le centre, les formations, nos installations</h2>
+<div class="row" style="gap:16px">
+<div class="slot" style="flex-basis:300px">Photo du centre</div>
+<div class="slot" style="flex-basis:300px">Étudiants en formation</div>
+<div class="slot" style="flex-basis:300px">Atelier pratique</div>
+<div class="slot" style="flex-basis:300px">Lampadaires solaires</div>
+<div class="slot" style="flex-basis:300px">Panneaux et kits solaires</div>
+<div class="slot" style="flex-basis:300px">Installation électrique</div>
+</div>
+</div></section>
+
+<section id="inscription" class="band"><div class="wrap">
+<div class="row" style="gap:48px;align-items:flex-start">
+<div style="flex-basis:360px">
+<p class="kicker">Inscription</p>
+<h2 style="margin-bottom:16px">Réservez votre place</h2>
+<p style="line-height:1.7">Remplissez ce formulaire. Un message prêt à envoyer s'ouvrira dans WhatsApp, et notre équipe vous répondra rapidement.</p>
+</div>
+<form id="reg" style="flex-basis:380px">
+<div><label for="nom">Nom et prénom</label><input id="nom" type="text" autocomplete="name"></div>
+<div><label for="tel">Numéro de téléphone</label><input id="tel" type="tel" autocomplete="tel"></div>
+<div><label for="formation">Formation choisie</label>
+<select id="formation"><option>Génie électrique</option><option>Génie civil / BTP</option><option>Froid &amp; climatisation</option><option>Plomberie</option></select></div>
+<a id="send" class="btn btn-main" target="_blank" rel="noopener" href="https://wa.me/2290144105040">Envoyer sur WhatsApp</a>
+</form>
+</div>
+</div></section>
+
+<section id="contact" class="deep band"><div class="wrap">
+<div class="row" style="gap:48px;align-items:stretch">
+<div style="flex-basis:360px;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+<p class="kicker" style="margin:0">Contact</p>
+<h2>Pour tout besoin, contactez-nous !</h2>
+<p style="color:var(--on-deep-soft);line-height:1.7">Centre situé au quartier Djegan Daho, P/N, Bénin.</p>
+<div class="phones"><a href="tel:+2290144105040">+229 01 44 10 50 40</a><a href="tel:+2290197878260">+229 01 97 87 82 60</a></div>
+<a class="btn btn-lime" target="_blank" rel="noopener" href="https://wa.me/2290144105040">Écrire sur WhatsApp</a>
+</div>
+<div class="map" style="flex-basis:360px">
+<svg width="44" height="56" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1C6.5 1 2 5.4 2 10.8 2 18 12 29 12 29s10-11 10-18.2C22 5.4 17.5 1 12 1z" fill="#A3E635"/><circle cx="12" cy="11" r="4" fill="#14532D"/></svg>
+<div style="font-size:18px;font-weight:800">Quartier Djegan Daho</div>
+<a class="btn" style="background:#fff;color:#14532D" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Djegan+Daho+Porto-Novo+Benin">Voir sur Google Maps</a>
+</div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© Soumyelect. Tous droits réservés.</span><span>Formation · Matériel électrique · Solaire</span></div></footer>
+
+<a class="fab" target="_blank" rel="noopener" href="https://wa.me/2290144105040" aria-label="Contacter Soumyelect sur WhatsApp">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14532D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>WhatsApp
+</a>
+
+<script>
+(function(){
+  var nom=document.getElementById('nom'),tel=document.getElementById('tel'),f=document.getElementById('formation'),send=document.getElementById('send');
+  function upd(){
+    var m="Bonjour Soumyelect, je souhaite m'inscrire à la formation : "+f.value+'.'+(nom.value?' Nom : '+nom.value+'.':'')+(tel.value?' Téléphone : '+tel.value+'.':'');
+    send.href='https://wa.me/2290144105040?text='+encodeURIComponent(m);
+  }
+  [nom,tel].forEach(function(e){e.addEventListener('input',upd)});
+  f.addEventListener('change',upd);
+  document.getElementById('reg').addEventListener('submit',function(e){e.preventDefault();});
+  upd();
+})();
+</script>
+</body>
+</html>
